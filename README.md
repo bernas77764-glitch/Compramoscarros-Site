@@ -12,6 +12,7 @@ logotipo do site original.
 | Contactos | `contactos.html` |
 | Política de privacidade | `politica-de-privacidade.html` |
 | Política de cookies | `politica-de-cookies.html` |
+| Termos e condições | `termos-e-condicoes.html` |
 
 ## Editar textos
 

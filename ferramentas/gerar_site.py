@@ -47,7 +47,8 @@ def sem_html(html):
 
 def versao(caminho):
     """Impressão digital do ficheiro, para o navegador não usar uma versão antiga em cache."""
-    return hashlib.sha1((OUT / caminho).read_bytes()).hexdigest()[:8]
+    # Fins de linha normalizados: no Windows o git grava os ficheiros com CRLF e a impressão mudaria.
+    return hashlib.sha1((OUT / caminho).read_bytes().replace(b"\r\n", b"\n")).hexdigest()[:8]
 MAPA_Q = "MGB Automóveis, Estrada Nacional 249-4, 2785-574 São Domingos de Rana"
 from urllib.parse import quote
 MAPA_EMBED = "https://www.google.com/maps?q=" + quote(MAPA_Q) + "&output=embed"
@@ -129,7 +130,7 @@ def pagina(ficheiro, titulo, descricao, corpo, atual=None, indexar=True):
       <div class="marca"><img src="assets/img/logo.svg" alt="Compramos Carros" width="200" height="48" loading="lazy"><p>Uma marca desenvolvida pela MGB Automóveis.</p></div>
       <div><h4>Navegação</h4><ul>{"".join(f'<li><a href="{h}">{n}</a></li>' for h, n in MENU)}</ul></div>
       <div><h4>Contactos</h4><ul><li>Stand Automóveis MGB</li><li>Estrada Nacional 249-4 Vivenda Garcia</li><li>2785-574 S. Domingos de Rana</li><li><a href="tel:+351912263717">912 263 717</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li></ul></div>
-      <div><h4>Informação</h4><ul><li><a href="politica-de-privacidade.html">Política de privacidade</a></li><li><a href="politica-de-cookies.html">Política de cookies</a></li><li><a href="#" data-preferencias-cookies>Preferências de cookies</a></li><li><a href="https://www.livroreclamacoes.pt/Inicio/" target="_blank" rel="noopener">Livro de reclamações</a></li><li>Seg a Sex das 9h às 19h<br>Sábado das 10h às 18h</li></ul></div>
+      <div><h4>Informação</h4><ul><li><a href="politica-de-privacidade.html">Política de privacidade</a></li><li><a href="politica-de-cookies.html">Política de cookies</a></li><li><a href="termos-e-condicoes.html">Termos e condições</a></li><li><a href="#" data-preferencias-cookies>Preferências de cookies</a></li><li><a href="https://www.livroreclamacoes.pt/Inicio/" target="_blank" rel="noopener">Livro de reclamações</a></li><li>Seg a Sex das 9h às 19h<br>Sábado das 10h às 18h</li></ul></div>
     </div>
     <p class="base">© <span data-ano>2026</span> Compramos Carros. Todos os direitos reservados.</p>
   </div>
@@ -655,6 +656,72 @@ cookies = f"""
 pagina("politica-de-cookies.html", "Política de Cookies - Compramos Carros",
        "Política de Cookies do site Compramos Carros.", cookies)
 
+# ------------------------------------------------------------------ Termos e condições
+termos = f"""
+{heroi("Informação legal", 'Termos e <span class="lima">condições</span>')}
+
+<section class="seccao colada">
+  <div class="contentor estreito legal">
+    <p><b class="destaque-escuro">Última atualização: 30 de dezembro de 2026</b></p>
+
+    <h2>1. Quem somos</h2>
+    <p>O site compramoscarros.pt e a marca Compramos Carros, desenvolvida pela MGB Automóveis, são geridos pela {EMPRESA}, pessoa coletiva n.º 517923122, com sede na Estrada Nacional 249-4, Vivenda Garcia, 2785-574 São Domingos de Rana, Portugal. Pode contactar-nos através de <a href="mailto:{EMAIL}">{EMAIL}</a> ou do telefone 912 263 717.</p>
+
+    <h2>2. Âmbito e aceitação</h2>
+    <p>Estes Termos e Condições regulam a utilização deste site e do serviço de avaliação e compra de viaturas usadas da Compramos Carros. Ao utilizar o site ou ao enviar um pedido de avaliação, o utilizador declara que leu e aceita estes Termos e Condições. Se não concordar, não deverá utilizar o site nem enviar pedidos.</p>
+
+    <h2>3. O serviço</h2>
+    <p>A Compramos Carros avalia viaturas usadas e, quando há interesse, apresenta uma proposta de compra ao proprietário. O pedido de avaliação é gratuito e não obriga o utilizador a vender a viatura. A Compramos Carros não está obrigada a apresentar proposta para todas as viaturas e pode recusar a compra, nomeadamente quando a viatura não cumpra os critérios indicados na página <a href="como-funciona.html">Como funciona</a>.</p>
+
+    <h2>4. Pedido de avaliação</h2>
+    <p>Ao enviar um pedido de avaliação, o utilizador declara que:</p>
+    <ul>
+      <li>é maior de 18 anos;</li>
+      <li>é o proprietário da viatura ou está autorizado pelo proprietário a pedir a avaliação e a negociar a venda;</li>
+      <li>os dados da viatura (marca, modelo, ano, quilómetros, estado, historial) são verdadeiros, completos e atuais;</li>
+      <li>as fotografias que envia são da viatura em causa e pode partilhá-las connosco.</li>
+    </ul>
+
+    <h2>5. Proposta de compra</h2>
+    <p>A proposta é enviada por e-mail, WhatsApp ou contacto telefónico, normalmente no prazo de 24 horas, e é válida por 7 dias úteis a contar do envio. É calculada com base nas informações e fotografias fornecidas pelo utilizador e nas condições do mercado nessa data.</p>
+    <p>A proposta está sempre sujeita à confirmação na inspeção presencial. Se a viatura não corresponder ao que foi descrito (estado, quilómetros, equipamento, historial de acidentes ou de manutenção, documentação), a Compramos Carros pode rever o valor ou retirar a proposta.</p>
+
+    <h2>6. Inspeção e conclusão da compra</h2>
+    <p>A inspeção é feita no nosso centro de entregas, em data e hora marcadas pelo utilizador. A compra só fica concluída com a assinatura dos documentos de venda por ambas as partes. Até esse momento, nem o utilizador está obrigado a vender, nem a Compramos Carros está obrigada a comprar.</p>
+    <p>Para concluir a compra, o vendedor deve apresentar os documentos da viatura e os seus documentos de identificação, o duplicado das chaves, os manuais e o livro de revisões. A viatura deve estar livre de ónus ou encargos (por exemplo, penhoras ou reserva de propriedade), ou estes devem ser previamente comunicados, para se acordar a forma de os regularizar.</p>
+
+    <h2>7. Pagamento e transferência de propriedade</h2>
+    <p>O pagamento é feito por transferência bancária imediata para uma conta em nome do vendedor, no momento da entrega da viatura e dos documentos. A Compramos Carros trata do registo da transferência de propriedade, habitualmente no prazo de 48 horas, e entrega ao vendedor cópia dos documentos que comprovam a transação.</p>
+
+    <h2>8. Fotografias e informação enviada</h2>
+    <p>As fotografias e a informação enviadas são usadas para avaliar a viatura e preparar a proposta. Podem ser partilhadas com parceiros comerciais da Compramos Carros para esse fim, sem os dados pessoais do utilizador, como descrito na <a href="politica-de-privacidade.html">Política de privacidade</a>.</p>
+
+    <h2>9. Utilização do site</h2>
+    <p>O utilizador compromete-se a utilizar o site de forma lícita, a não enviar informação falsa ou de terceiros sem autorização e a não tentar aceder a áreas reservadas, interferir com o funcionamento do site ou usá-lo para envio automático de pedidos.</p>
+
+    <h2>10. Propriedade intelectual</h2>
+    <p>Os textos, imagens, logótipos, marcas e demais conteúdos deste site pertencem à {EMPRESA} ou são usados com autorização. Não podem ser copiados, reproduzidos ou utilizados para fins comerciais sem autorização escrita.</p>
+
+    <h2>11. Responsabilidade</h2>
+    <p>Fazemos o possível para manter o site disponível e a informação correta e atualizada, mas não garantimos que funcione sem interrupções ou sem erros. A informação do site tem carácter geral e não constitui uma proposta de compra: só a proposta enviada ao utilizador, nas condições da secção 5, tem esse valor. A Compramos Carros não é responsável por prejuízos resultantes de informação incorreta fornecida pelo utilizador nem pelo conteúdo de sites de terceiros para os quais este site tenha ligações.</p>
+
+    <h2>12. Dados pessoais e cookies</h2>
+    <p>O tratamento dos dados pessoais está descrito na <a href="politica-de-privacidade.html">Política de privacidade</a> e a utilização de cookies na <a href="politica-de-cookies.html">Política de cookies</a>.</p>
+
+    <h2>13. Reclamações e resolução de litígios</h2>
+    <p>Pode apresentar uma reclamação através dos nossos contactos ou do <a href="https://www.livroreclamacoes.pt/Inicio/" target="_blank" rel="noopener">Livro de Reclamações eletrónico</a>. Em caso de litígio de consumo, o consumidor pode recorrer a uma entidade de resolução alternativa de litígios, cuja lista está disponível em <a href="https://www.consumidor.gov.pt" target="_blank" rel="noopener">www.consumidor.gov.pt</a>.</p>
+
+    <h2>14. Alterações</h2>
+    <p>Podemos alterar estes Termos e Condições a qualquer momento. A versão em vigor é a que estiver publicada nesta página, com a data da última atualização. As alterações não se aplicam a propostas já enviadas.</p>
+
+    <h2>15. Lei aplicável</h2>
+    <p>Estes Termos e Condições regem-se pela lei portuguesa. Sem prejuízo das normas legais imperativas, nomeadamente as de proteção do consumidor, para qualquer litígio é competente o tribunal da comarca da sede da {EMPRESA}</p>
+  </div>
+</section>
+"""
+pagina("termos-e-condicoes.html", "Termos e Condições - Compramos Carros",
+       "Termos e Condições do site e do serviço de avaliação e compra de viaturas da Compramos Carros.", termos)
+
 # ------------------------------------------------------------------ 404
 # ------------------------------------------------------------------ Obrigado (depois do pedido de avaliação)
 obrigado = f"""
@@ -697,13 +764,13 @@ pagina("404.html", "Página não encontrada - Compramos Carros", "Página não e
 p = OUT / "404.html"
 s = p.read_text(encoding="utf-8")
 for a in ['href="', 'src="']:
-    for alvo in ["assets/", "como-funciona", "quem-somos", "centro-de", "contactos", "politica-de", "favicon"]:
+    for alvo in ["assets/", "como-funciona", "quem-somos", "centro-de", "contactos", "politica-de", "termos-e", "favicon"]:
         s = s.replace(a + alvo, a + "/" + alvo)
 p.write_text(s, encoding="utf-8")
 
 # ------------------------------------------------------------------ SEO / alojamento
 paginas = ["", "como-funciona", "quem-somos", "centro-de-entregas", "contactos",
-           "politica-de-privacidade", "politica-de-cookies"]
+           "politica-de-privacidade", "politica-de-cookies", "termos-e-condicoes"]
 (OUT / "sitemap.xml").write_text(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + "".join(f"  <url><loc>{DOMINIO}/{p}</loc></url>\n" for p in paginas) + "</urlset>\n", encoding="utf-8")
