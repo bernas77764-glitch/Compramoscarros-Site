@@ -678,9 +678,14 @@ termos = f"""
     <ul>
       <li>é maior de 18 anos;</li>
       <li>é o proprietário da viatura ou está autorizado pelo proprietário a pedir a avaliação e a negociar a venda;</li>
+      <li>vende a viatura como particular e não é comerciante de automóveis;</li>
       <li>os dados da viatura (marca, modelo, ano, quilómetros, estado, historial) são verdadeiros, completos e atuais;</li>
+      <li>a viatura nunca foi declarada perda total por uma seguradora, nem foi considerada salvado;</li>
+      <li>a viatura não tem danos, avarias ou defeitos ocultos, isto é, que conheça e não nos tenha comunicado;</li>
+      <li>a viatura não foi importada nos últimos 6 meses, ou seja, não recebeu matrícula portuguesa, vinda do estrangeiro, nesse período;</li>
       <li>as fotografias que envia são da viatura em causa e pode partilhá-las connosco.</li>
     </ul>
+    <p>Se alguma destas declarações não corresponder à verdade, a Compramos Carros pode rever o valor ou retirar a proposta, nos termos do ponto 5.</p>
 
     <h2>5. Proposta de compra</h2>
     <p>A proposta é enviada por e-mail, WhatsApp ou contacto telefónico, normalmente no prazo de 24 horas, e é válida por 7 dias úteis a contar do envio. É calculada com base nas informações e fotografias fornecidas pelo utilizador e nas condições do mercado nessa data.</p>
